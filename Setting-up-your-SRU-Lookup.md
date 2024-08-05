@@ -15,4 +15,10 @@
   
 ### Set your configuration for the SRU under ‘Actions’
 
+Once your SRU Lookup is setup, you can test your SRU Lookup by clicking on the 'Test SRU' link under Bibliographic Options.  
+
 <img width="906" alt="image" src="https://github.com/user-attachments/assets/b9e1252b-fdb5-4cf5-ae82-9ce782d7e8b2">
+  
+ 
+  
+  
