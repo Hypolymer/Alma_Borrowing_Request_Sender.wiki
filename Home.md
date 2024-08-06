@@ -10,6 +10,7 @@
 
 **Addon Installation:**
 
+- Download the Addon [zip folder](https://github.com/Hypolymer/Alma_Borrowing_Request_Sender/archive/refs/heads/main.zip)
 - Update the ([sublibraries.txt](https://github.com/Hypolymer/Alma_Borrowing_Request_Sender/blob/main/sublibraries.txt)) file to create your patrons' NVTGC and Alma code crosswalk (you can list multiple NVTGCs/Alma Codes)
 - Install the Server Addon through the ILLiad Customization Manager
 - Update the Server Addon's configuration values through the Customization Manager (this can also be done directly in the [config.xml](https://github.com/Hypolymer/Alma_Borrowing_Request_Sender/blob/main/config.xml) file)
