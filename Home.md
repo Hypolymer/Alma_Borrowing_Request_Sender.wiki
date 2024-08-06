@@ -19,7 +19,7 @@
 - Route to specific queues for particular Alma API errors through the [error_routing.txt](https://github.com/Hypolymer/Alma_Borrowing_Request_Sender/blob/main/error_routing.txt) file
 - Route to specific queues for particular process_type values that come back from the BIBs API Lookup through the [process_type_router.txt](https://github.com/Hypolymer/Alma_Borrowing_Request_Sender/blob/main/process_type_router.txt) file
 
-**Troubleshooting Tips**
+**Troubleshooting Tips:**
 
 - [Troubleshooting the Addon](https://github.com/Hypolymer/Alma_Borrowing_Request_Sender/wiki/Troubleshooting-the-Addon) GitHub wiki page
 - [Create User Request Errors](https://developers.exlibrisgroup.com/alma/apis/docs/users/UE9TVCAvYWxtYXdzL3YxL3VzZXJzL3t1c2VyX2lkfS9yZXF1ZXN0cw==/) from Ex Libris
