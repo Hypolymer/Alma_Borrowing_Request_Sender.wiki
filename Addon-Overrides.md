@@ -5,6 +5,6 @@ There are Addon overrides that you can perform by adding notes to the transactio
 2.  **Electronic Override**
 * If you have selected _PreferElectronicOverPrintForHoldRequests = false_ in your Addon configuration, you can make it so that the Addon will select an electronic item before it selects a print item by adding a note to your transaction.  The note needs to be:  electronic override
 3.  **Allow Duplicate Requests**
-* If your patron has a request in place already, and you want to allow the Addon to place a duplicate request (either because the original request has been recalled, or their current copy can't be renewed), you can add a note to the transaction to allow for the duplicate request.  The note needs to be:  allow duplicate request
+* If your patron has a request in place already, and you want to allow the Addon to place a duplicate borrowing or hold request (either because the original request has been recalled, or their current copy can't be renewed), you can add a note to the transaction to allow for the duplicate request.  The note needs to be:  allow duplicate request
 
 The notes are not case sensitive.  The Addon will automatically take the note that matches the text and it will convert the note to all lowercase.
