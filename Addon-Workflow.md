@@ -4,7 +4,7 @@ The Alma Borrowing Request Sending Addon performs on Borrowing Loan transactions
 * If the function finds a note that it ran on the TN before, it will not continue to run, and it will leave a note like 'The ALMA BORROWING REQUEST SENDER Addon: " .. Settings.AddonWorkerName .. " ran on this transaction'
 * To have the Addon run on the TN again, please remove the note.
 2. The Addon will determine whether or not you allow for duplicate requests
-* To allow for duplicate requests, add the note 'allow duplicate request' to the TN.  If the note is present on the TN, the Addon will adjust the URL for sending the Hold/Borrowing request
+* To allow for duplicate requests, add the note '[allow duplicate request](https://github.com/Hypolymer/Alma_Borrowing_Request_Sender/wiki/Special-Transaction-Overrides)' to the TN.  If the note is present on the TN, the Addon will adjust the URL for sending the Hold/Borrowing request
 3. The Addon will check to see if you have any PIDs stored in the field specified for 'ILLiad_Field_to_Store_PIDs'
 * If you have PIDs stored in ILLiad_Field_to_Store_PIDs, the Addon will attempt to send Hold requests for those PID(s)
 4. The Addon will determine whether or not there is a valid ISBN in the ISBN field of the TN
