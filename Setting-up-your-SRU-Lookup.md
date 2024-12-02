@@ -23,6 +23,26 @@ Once your SRU Lookup is setup, you can test your SRU Lookup by clicking on the '
 ### Setting up your SRU Username and Password
 
 Within the Addon, there is a configuration for 'SRU_Lookup_Username' and 'SRU_Lookup_Password'.  If these values are blank, the Addon will assume that you do not use a username and password to perform an SRU Lookup.  If you put values within the 'SRU_Lookup_Username' and 'SRU_Lookup_Password' configuration fields, the Addon will use these as part of the WebClient headers within the request.  SRU Lookups with username and password use a Basic authentication type with Base64 encoding.
+
+Base64 encoding is accomplished by using this lua code:
+
+```
+-- https://devforum.roblox.com/t/base64-encoding-and-decoding-in-lua/1719860
+
+function to_base64(data)  
+    local b = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/'  
+    return ((data:gsub('.', function(x)  
+        local r,b='',x:byte()  
+        for i=8,1,-1 do r=r..(b%2^i-b%2^(i-1)>0 and '1' or '0') end  
+        return r;  
+    end)..'0000'):gsub('%d%d%d?%d?%d?%d?', function(x)  
+        if (#x < 6) then return '' end  
+        local c=0  
+        for i=1,6 do c=c+(x:sub(i,i)=='1' and 2^(6-i) or 0) end  
+        return b:sub(c+1,c+1)  
+    end)..({ '', '==', '=' })[#data%3+1])  
+end
+```
  
   
   
