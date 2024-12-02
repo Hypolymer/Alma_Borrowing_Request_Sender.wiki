@@ -1,5 +1,8 @@
 # Welcome to the Alma Borrowing Request Sender Installation Wiki!
 
+**Learn about Addon Workflow:**
+- [Alma Borrowing Request Sender Workflow](https://github.com/Hypolymer/Alma_Borrowing_Request_Sender/wiki/Addon-Workflow)
+
 **Setup Preliminary Tasks:**
 
 - [Setting up your SRU Lookup in Alma](https://github.com/Hypolymer/Alma_Borrowing_Request_Sender/wiki/Setting-up-your-SRU-Lookup)
