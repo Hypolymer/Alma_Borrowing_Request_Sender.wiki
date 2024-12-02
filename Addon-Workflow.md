@@ -11,7 +11,7 @@ The Alma Borrowing Request Sending Addon performs on Borrowing Loan transactions
 4. The Addon will determine whether or not there is a [valid ISBN](https://github.com/Hypolymer/Alma_Borrowing_Request_Sender/wiki/Validating-an-ISBN) in the ISBN field of the TN
 * If there is a value in the ISBN field that is not valid, the Addon will attempt to extract a valid ISBN, revalidate the extracted ISBN, overwrite the ISBN field, and leave a note in the TN about the ISBN overwrite containing the original ISBN value
 5. The Addon will attempt to send a Hold Request
-* The Addon will use the ISBN or OCLC Number to perform an SRU Lookup to retrieve the MMSID of the item, with preference over the ISBN
+* The Addon will use the ISBN or OCLC Number to perform an [SRU Lookup](https://github.com/Hypolymer/Alma_Borrowing_Request_Sender/wiki/Setting-up-your-SRU-Lookup#two-methods-for-creating-an-sru-lookup) to retrieve the MMSID of the item, with preference over the ISBN
 * The Addon will attempt to find the print item first, unless the configuration setting PreferElectronicOverPrintForHoldRequests has been set to <b>true</b>
 * If the Addon fails to send a hold request, errors will be reported in the notes, and if the configuration for EnableSendingBorrowingRequests is set to true, the Addon will attempt to send a Borrowing request through the Alma Users API
 6. The Addon will attempt to send a Borrowing request
