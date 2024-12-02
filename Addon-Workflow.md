@@ -7,7 +7,7 @@ The Alma Borrowing Request Sending Addon performs on Borrowing Loan transactions
 * To allow for duplicate requests, add the note '[allow duplicate request](https://github.com/Hypolymer/Alma_Borrowing_Request_Sender/wiki/Addon-Overrides)' to the TN.  If the note is present on the TN, the Addon will adjust the URL for sending the Hold/Borrowing request
 3. The Addon will check to see if you have any PIDs stored in the field specified for 'ILLiad_Field_to_Store_PIDs'
 * If you have PIDs stored in ILLiad_Field_to_Store_PIDs, the Addon will attempt to [send Hold requests for those PID(s)](https://github.com/Hypolymer/Alma_Borrowing_Request_Sender/wiki/Sending-Requests-using-PIDs)
-4. The Addon will determine whether or not there is a valid ISBN in the ISBN field of the TN
+4. The Addon will determine whether or not there is a [valid ISBN](https://github.com/Hypolymer/Alma_Borrowing_Request_Sender/wiki/Validating-an-ISBN) in the ISBN field of the TN
 * If there is a value in the ISBN field that is not valid, the Addon will attempt to extract a valid ISBN, revalidate the extracted ISBN, overwrite the ISBN field, and leave a note in the TN about the ISBN overwrite containing the original ISBN value
 5. The Addon will attempt to send a Hold Request
 * The Addon will use the ISBN or OCLC Number to perform an SRU Lookup to retrieve the MMSID of the item, with preference over the ISBN
