@@ -14,7 +14,7 @@ The Alma BIBs API is used by this Addon for the following:
 * Checking Item Process Type for status (and matching status for [process_type_router.txt](https://github.com/Hypolymer/Alma_Borrowing_Request_Sender/blob/main/process_type_router.txt)
 * Gathering Item Description field for single items belonging to a multivolume set
 
-## Making a BIBs API Call
+## Making an Alma BIBs API Call
 
 The Alma BIBs API works by connecting to the BIBs API URL and retrieving XML.
 
