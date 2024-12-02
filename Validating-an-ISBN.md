@@ -1,4 +1,4 @@
-## A Tale of Two Flavors
+## A Tale of Two ISBN Flavors
 
 There are two different lengths available for ISBN numbers (10 digit and 13 digit).  Each ISBN flavor has a distinct mathematical formula for validating the ISBN.
 
