@@ -1,6 +1,6 @@
 ## A Tale of Two ISBN Flavors
 
-There are two different lengths available for ISBN numbers (10 digit and 13 digit).  Each ISBN flavor has a distinct mathematical formula for validating the ISBN.
+There are two different lengths available for ISBN numbers (10 digit and 13 digit).  Each ISBN digit length has a distinct mathematical formula for validating the ISBN, and each ISBN type uses a check digit as the last digit. 
 
 ### Validating a 10 Digit ISBN
 
@@ -64,7 +64,7 @@ end
 10. Take the eleventh number, multiply it by 1
 11. Take the twelfth number, multiply it by 3
 12. Take the thirteen number, multiply it by 1
-13.  If the thirteen number is 'X', use the number 10
+13. If the thirteen number is 'X', use the number 10
 14. Sum the multiples together
 15. Divide the sum by 10
 
