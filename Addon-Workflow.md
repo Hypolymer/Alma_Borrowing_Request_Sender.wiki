@@ -1,5 +1,5 @@
 The Alma Borrowing Request Sending Addon performs on Borrowing Loan transactions within the queue specified stored in the value for "Settings.ItemSearchQueue" in the Addon configuration. The Addon performs these steps in the following order:
-### 1. Runs rerun_checker function
+### 1. The Addon runs the rerun_checker function
 * If the Addon has not run on the TN before, it will leave a note
 * If the function finds a note that it ran on the TN before, it will not continue to run, and it will leave a note like 'The ALMA BORROWING REQUEST SENDER Addon: " .. Settings.AddonWorkerName .. " ran on this transaction'
 * To have the Addon run on the TN again, please remove the note.
@@ -18,13 +18,28 @@ The Alma Borrowing Request Sending Addon performs on Borrowing Loan transactions
 <subfield code="e"> -- for Availability
 <subfield code="c"> -- for Location
 ```
-* The Addon will pull the user's current holds and current loans to see if they have an active duplicate MMSID, and to see if they have an active duplicate title
+* The Addon make an [Alma User Request call and an Alma User Loans call](https://github.com/Hypolymer/Alma_Borrowing_Request_Sender/wiki/Getting-your-Alma-Users-API-Key#retrieving-users-holds-and-loans) to analyze the user's current holds and current loans to see if they have an active duplicate MMSID, and to see if they have an active duplicate title
 * The Addon will gather the Location and check to see if the Location is on the [excluded_locations.txt](https://github.com/Hypolymer/Alma_Borrowing_Request_Sender/blob/main/excluded_locations.txt) file, and if there is a 'bypass' note in the transaction to bypass excluded locations.
 * The Addon will attempt to find the print item first, unless the configuration setting PreferElectronicOverPrintForHoldRequests has been set to <b>true</b>
-* If the item is available and in a location permitting holds, the Addon will attempt to send a hold request using the [Alma Users API Create User Request](https://github.com/Hypolymer/Alma_Borrowing_Request_Sender/wiki/Getting-your-Alma-Users-API-Key#submitting-an-alma-hold-request) call.
+* If the item is available and in a location permitting holds, the Addon will attempt to send a hold request using the [Alma Users API > Create User Request](https://github.com/Hypolymer/Alma_Borrowing_Request_Sender/wiki/Getting-your-Alma-Users-API-Key#submitting-an-alma-hold-request-alma-users-api--create-user-request) call.
 * The Addon will use the [sublibraries.txt](https://github.com/Hypolymer/Alma_Borrowing_Request_Sender/blob/main/sublibraries.txt) document to perform a crosswalk between the user's NVTGC and the Alma Institution code
+* If the Addon successfully places a hold request in Alma, the ILLiad transaction will be routed to the configurable ItemSuccessHoldRequestQueue queue.
 * If the Addon fails to send a hold request, Addon errors and [API errors](https://github.com/Hypolymer/Alma_Borrowing_Request_Sender/wiki/Troubleshooting-the-Addon#alma-users-api---create-user-request-call-errors) will be reported in the notes, and if the configuration for EnableSendingBorrowingRequests is set to true, the Addon will attempt to send a Borrowing request through the Alma Users API
-### 6. The Addon will attempt to send a Borrowing request (if EnableSendingBorrowingRequests is set to **true**)
+* If the Addon is has EnableSendingBorrowingRequests set to false, the Addon will route the transaction to the configurable ItemFailHoldRequestQueue queue.
+### 6. Handing hold requests for items that are electronically available
+* If the requested item is available as an electronic eBook, the Addon will assemble an URL for the item and paste that URL into the configurable field for ILLiadFieldforElectronicItemURL.
+* The URL will point the user to the electronic record in your Primo instance, using the following pattern:
+
+`Settings.PrimoPermalinkPrefix + MMSID`
+
+* If the Addon is successful in creating a URL to send to the user, the Addon will route the transaction to the configurable queue ElectronicItemSuccessQueue 
+* An ILLiad Email Routing Rule can be set up to monitor that configurable ElectronicItemSuccessQueue queue and notify the user immediately
+### 7. Handling hold requests for Multivolume items
+* If the Alma Users API - Create User Request for Resource Sharing call returns the error codes 401122 or 4018992, this means that the XML message sent with the API call did not include a description tag, and the Addon will perform a [BIBs API](https://github.com/Hypolymer/Alma_Borrowing_Request_Sender/wiki/Getting-your-Alma-BIBs-API-Key#making-an-alma-bibs-api-call) call to gather a description tag value if only one item with a description tag is available.
+* The Addon will recreate the XML chunk to include the gathered description tag value, and the Addon will attempt to resend the Alma Users API - Create User Request for Resource Sharing
+* If the Addon fails to send a hold request, Addon errors and [API errors](https://github.com/Hypolymer/Alma_Borrowing_Request_Sender/wiki/Troubleshooting-the-Addon#alma-users-api---create-user-request-for-resource-sharing-call-errors) will be reported in the notes
+* If there is more than one item with a description tag value, the Addon will route the transaction to the configured MultiVolumeRewiewQueue queue.
+### 8. The Addon will attempt to send a Borrowing request (if EnableSendingBorrowingRequests is set to **true**)
 * The Addon will use the [sublibraries.txt](https://github.com/Hypolymer/Alma_Borrowing_Request_Sender/blob/main/sublibraries.txt) document to perform a crosswalk between the user's NVTGC and the Alma Institution code
 * The Addon will collect bibliographic information to include in the [XML](https://github.com/Hypolymer/Alma_Borrowing_Request_Sender/wiki/Getting-your-Alma-Users-API-Key#submitting-an-alma-borrowing-request) to send to the Alma Users API, including:
 ```
@@ -37,11 +52,5 @@ LoanPlace
 LoanEdition
 ESPNumber
 ```
-* If the Addon fails to send a borrowing request, Addon errors and [API errors](https://github.com/Hypolymer/Alma_Borrowing_Request_Sender/wiki/Troubleshooting-the-Addon#alma-users-api---create-user-request-for-resource-sharing-call-errors) will be reported in the notes
-
-### 7. Handling borrowing requests for Multivolume items
-* If the Alma Users API - Create User Request for Resource Sharing call returns the error codes 401122 or 4018992, this means that the XML message sent with the API call did not include a description tag, and the Addon will perform a [BIBs API](https://github.com/Hypolymer/Alma_Borrowing_Request_Sender/wiki/Getting-your-Alma-BIBs-API-Key#making-an-alma-bibs-api-call) call to gather a description tag value if only one item with a description tag is available.
-* The Addon will recreate the XML chunk to include the gathered description tag value, and the Addon will attempt to resend the Alma Users API - Create User Request for Resource Sharing
-* If the Addon fails to send a hold request, Addon errors and [API errors](https://github.com/Hypolymer/Alma_Borrowing_Request_Sender/wiki/Troubleshooting-the-Addon#alma-users-api---create-user-request-for-resource-sharing-call-errors) will be reported in the notes
-* If there is more than one item with a description tag value, the Addon will route the transaction to the configured MultiVolumeRewiewQueue queue.
-
+* The Addon will attempt to send a hold request using the [Alma Users API > Create User Request for Resource Sharing](https://github.com/Hypolymer/Alma_Borrowing_Request_Sender/wiki/Getting-your-Alma-Users-API-Key#submitting-an-alma-borrowing-request-alma-users-api--create-user-request-for-resource-sharing) call.
+* If the Addon fails to send a borrowing request, Addon errors and [API errors](https://github.com/Hypolymer/Alma_Borrowing_Request_Sender/wiki/Troubleshooting-the-Addon#alma-users-api---create-user-request-for-resource-sharing-call-errors) will be reported in the notes and the transaction will be routed to the configurable ItemFailQueue queue.
