@@ -22,7 +22,7 @@ The Alma Users API is used by this Addon for the following:
 
 In order to gather a user's current holds and loans, the Alma Users API works by connecting to the Users API URL using specific data in the URL.  In order to submit a hold request, the Alma Users API uses the Create User Request call URL and sends a small XML package.  To submit a borrowing request, the Alma Users API uses the Create User Request for Resource Sharing call URL and sends a detailed XML package.  Each distinct Users API call uses a different URL structure and XML package, with additional options.  Please refer to the Ex Libris [Users and Fulfillment](https://developers.exlibrisgroup.com/alma/apis/users/) API documentation.
 
-### Submitting an Alma Hold Request:
+### Submitting an Alma Hold Request (Alma Users API > Create User Request):
 
 Alma Users API URL for Hold Request:
 
@@ -32,7 +32,7 @@ Alma Users API XML for Hold Request:
 
 `hold_message = '<?xml version="1.0" encoding="ISO-8859-1"?><user_request><request_type>HOLD</request_type><pickup_location_type>' .. pickup_location_type .. '</pickup_location_type><pickup_location_library>' .. pickup_location_library .. '</pickup_location_library><pickup_location_institution>' .. Settings.Alma_Institution_Code .. '</pickup_location_institution><comment>' .. note_for_alma .. '</comment></user_request>';`
 
-### Submitting an Alma Borrowing Request:
+### Submitting an Alma Borrowing Request (Alma Users API > Create User Request for Resource Sharing):
 
 Alma Users API URL for Borrowing Request:
 
