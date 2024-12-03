@@ -92,10 +92,10 @@ Alma Users API XML for Borrowing Request:
 
 ### Retrieving User's Holds and Loans:
 
-Alma Users API URL for Holds:
+Alma Users API URL for Holds (Alma Users API > Retrieve User Requests):
 
 `local user_holds_url = Settings.Alma_Base_URL .. '/users/' .. user .. '/requests?request_type=HOLD&user_id_type=all_unique&limit=50&offset=0&status=active&apikey=' .. Settings.Alma_Users_API_Key;`
 
-Alma Users API URL for Loans:
+Alma Users API URL for Loans (Alma Users API > Retrieve User Loans):
 
 `local user_loans_url = Settings.Alma_Base_URL .. '/users/' .. user .. '/loans?user_id_type=all_unique&limit=10&offset=0&order_by=id&direction=ASC&loan_status=Active&apikey=' .. Settings.Alma_Users_API_Key;`
