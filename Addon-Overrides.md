@@ -1,4 +1,4 @@
-There are Addon overrides that you can perform by adding notes to the transaction:
+There are overrides that you can perform by adding notes to the transaction.  The notes are not case sensitive.
 
 1. **Bypass Excluded Locations**
 * If you would like to bypass the excluded locations listed in the [excluded_locations.txt](https://github.com/Hypolymer/Alma_Borrowing_Request_Sender/blob/main/excluded_locations.txt) file and be able to place a hold request for the item in the transaction, you can enter a bypass note to your transaction.  The note needs to be:  **bypass**
@@ -10,8 +10,6 @@ There are Addon overrides that you can perform by adding notes to the transactio
 * If your patron has a hold request in place already, and you want to allow the Addon to place a duplicate hold request (either because the original request has been recalled, or their current copy can't be renewed), you can add a note to the transaction to allow for the duplicate request.  The note needs to be:  **allow duplicate hold request**
 5.  **Allow Duplicate Loan Request**
 * If your patron has a loan request in place already, and you want to allow the Addon to place a duplicate borrowing request (either because the original request has been recalled, or their current copy can't be renewed), you can add a note to the transaction to allow for the duplicate request.  The note needs to be:  **allow duplicate loan request**
-
-The notes are not case sensitive.
 
 ## Details about identifying duplicate requests
 
