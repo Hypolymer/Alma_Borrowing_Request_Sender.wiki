@@ -11,7 +11,7 @@ There are Addon overrides that you can perform by adding notes to the transactio
 5.  **Allow Duplicate Loan Request**
 * If your patron has a loan request in place already, and you want to allow the Addon to place a duplicate borrowing request (either because the original request has been recalled, or their current copy can't be renewed), you can add a note to the transaction to allow for the duplicate request.  The note needs to be:  **allow duplicate loan request**
 
-The notes are not case sensitive.  The Addon will automatically take the note that matches the text and it will convert the note to all lowercase.
+The notes are not case sensitive.
 
 ## Details about identifying duplicate requests
 
