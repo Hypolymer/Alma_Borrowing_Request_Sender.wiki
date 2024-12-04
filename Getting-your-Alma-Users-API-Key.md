@@ -90,7 +90,7 @@ Alma Users API XML for Borrowing Request:
 ```
 
 
-### Retrieving User's Holds and Loans:
+### Retrieving User's Holds and Loans
 
 Alma Users API URL for Holds (Alma Users API > Retrieve User Requests):
 
