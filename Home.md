@@ -25,8 +25,8 @@
 **Troubleshooting Tips**
 
 - [Troubleshooting the Addon](https://github.com/Hypolymer/Alma_Borrowing_Request_Sender/wiki/Troubleshooting-the-Addon) GitHub wiki page
-- [[Alma Users API > Create User Request](https://developers.exlibrisgroup.com/alma/apis/docs/users/UE9TVCAvYWxtYXdzL3YxL3VzZXJzL3t1c2VyX2lkfS9yZXF1ZXN0cw==/) errors from Ex Libris
-- [[Alma Users API > Create User Request for Resource Sharing](https://developers.exlibrisgroup.com/alma/apis/docs/users/UE9TVCAvYWxtYXdzL3YxL3VzZXJzL3t1c2VyX2lkfS9yZXNvdXJjZS1zaGFyaW5nLXJlcXVlc3Rz/) errors from Ex Libris
+- [Alma Users API > Create User Request](https://developers.exlibrisgroup.com/alma/apis/docs/users/UE9TVCAvYWxtYXdzL3YxL3VzZXJzL3t1c2VyX2lkfS9yZXF1ZXN0cw==/) errors from Ex Libris
+- [Alma Users API > Create User Request for Resource Sharing](https://developers.exlibrisgroup.com/alma/apis/docs/users/UE9TVCAvYWxtYXdzL3YxL3VzZXJzL3t1c2VyX2lkfS9yZXNvdXJjZS1zaGFyaW5nLXJlcXVlc3Rz/) errors from Ex Libris
 
 **Questions**
 
